@@ -14,7 +14,14 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ko">
-      <body className="min-h-dvh bg-gradient-to-b from-emerald-50 to-white antialiased">
+      <head>
+        {/* Pretendard: 한글/영문 모두 깔끔한 산세리프 (필요한 글자만 내려받는 subset) */}
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+        />
+      </head>
+      <body className="min-h-dvh font-sans antialiased">
         {children}
       </body>
     </html>
