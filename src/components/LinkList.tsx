@@ -38,7 +38,17 @@ export default function LinkList({ links }: { links: LinkItem[] }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id }),
       keepalive: true,
-    }).catch((err) => console.error("클릭 수를 저장하지 못했습니다:", err));
+    })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then((data: { id: string; count: number }) => {
+        // 서버(DB)에 저장된 실제 값으로 맞춘다
+        setCounts((prev) => ({ ...prev, [id]: data.count }));
+      })
+      .catch((err) => {
+        // 저장에 실패했으면 화면에 미리 올린 +1을 되돌린다
+        setCounts((prev) => ({ ...prev, [id]: Math.max((prev[id] ?? 1) - 1, 0) }));
+        console.error("클릭 수를 저장하지 못했습니다:", err);
+      });
   }
 
   return (

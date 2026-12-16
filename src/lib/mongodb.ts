@@ -21,8 +21,10 @@ function getClient(): Promise<MongoClient> {
   return globalForMongo._mongoClientPromise;
 }
 
-// DB 이름은 URI 경로(/linknamu)에서 가져온다
+// DB 이름을 고정해 둔다: URI에 /linknamu가 빠져 있어도 로컬·배포가 같은 DB를 쓰도록
+const DB_NAME = "linknamu";
+
 export async function getClicksCollection(): Promise<Collection<ClickDoc>> {
   const client = await getClient();
-  return client.db().collection<ClickDoc>("clicks");
+  return client.db(DB_NAME).collection<ClickDoc>("clicks");
 }
